@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070914">
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Canvas for Stars, Embers & Fireworks -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Atmospheric Depth Layers -->
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Minimal Sound Controls (OFF by default) -->
+  <header class="audio-controls" aria-label="Sound settings">
+    <button
+      id="sound-toggle"
+      class="icon-btn"
+      type="button"
+      aria-pressed="false"
+      aria-label="Enable sound effects and music"
+      title="Toggle Sound"
+    >
+      <span class="btn-icon" id="sound-icon" aria-hidden="true">🔇</span>
+      <span class="btn-label" id="sound-label">Sound Off</span>
+    </button>
+
+    <button
+      id="music-toggle"
+      class="icon-btn icon-btn--sub"
+      type="button"
+      aria-pressed="false"
+      aria-label="Toggle background ambience"
+      title="Toggle Background Music"
+      hidden
+    >
+      <span class="btn-icon" aria-hidden="true">♪</span>
+      <span class="btn-label" id="music-label">Ambience On</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- SCREEN 1: The Envelope / Anticipation -->
+    <section
+      id="intro-screen"
+      class="screen screen--active"
+      aria-labelledby="intro-heading"
+    >
+      <div class="intro-content">
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-star">✦</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <h1 id="intro-heading" class="intro-title">
+          Something special for you...
+        </h1>
+
+        <button id="open-btn" class="cta-btn" type="button">
+          <span class="cta-shimmer" aria-hidden="true"></span>
+          <span class="cta-text">Open your surprise</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: The Reveal -->
+    <section
+      id="reveal-screen"
+      class="screen"
+      aria-labelledby="reveal-heading"
+      aria-hidden="true"
+      hidden
+    >
+      <article class="greeting-card">
+        <div class="card-border-glow" aria-hidden="true"></div>
+
+        <div class="ornament ornament--top" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-star">✦</span>
+          <span class="ornament-line"></span>
+        </div>
+
+        <h2 id="reveal-heading" class="reveal-eyebrow reveal-item">
+          HAPPY NEW YEAR
+        </h2>
+
+        <p class="reveal-year reveal-item" aria-label="2027">
+          2027
+        </p>
+
+        <div class="divider reveal-item" aria-hidden="true"></div>
+
+        <p class="reveal-message reveal-item">
+          May this new year bring you happiness, good health, peaceful moments, new opportunities and countless reasons to smile. Here's to new beginnings and beautiful memories ahead.
+        </p>
+
+        <div class="reveal-actions reveal-item">
+          <button id="replay-btn" class="ghost-btn" type="button">
+            <span aria-hidden="true">↺</span> Replay Greeting
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
