@@ -3,115 +3,145 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="A universal New Year 2027 digital experience with fireworks, curated wishes, and ambient sound.">
   <title>Happy New Year 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Background Canvas for Stars, Embers & Fireworks -->
-  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+  <!-- Full-viewport interactive sky: stars, golden dust, confetti, fireworks -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle Atmospheric Depth Layers -->
-  <div class="ambient-glow glow-top" aria-hidden="true"></div>
-  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
+  <!-- Layered atmospheric lighting -->
+  <div class="atmosphere atmosphere--top" aria-hidden="true"></div>
+  <div class="atmosphere atmosphere--mid" aria-hidden="true"></div>
+  <div class="atmosphere atmosphere--vignette" aria-hidden="true"></div>
 
-  <!-- Minimal Sound Controls (OFF by default) -->
-  <header class="audio-controls" aria-label="Sound settings">
-    <button
-      id="sound-toggle"
-      class="icon-btn"
-      type="button"
-      aria-pressed="false"
-      aria-label="Enable sound effects and music"
-      title="Toggle Sound"
-    >
-      <span class="btn-icon" id="sound-icon" aria-hidden="true">🔇</span>
-      <span class="btn-label" id="sound-label">Sound Off</span>
-    </button>
-
-    <button
-      id="music-toggle"
-      class="icon-btn icon-btn--sub"
-      type="button"
-      aria-pressed="false"
-      aria-label="Toggle background ambience"
-      title="Toggle Background Music"
-      hidden
-    >
-      <span class="btn-icon" aria-hidden="true">♪</span>
-      <span class="btn-label" id="music-label">Ambience On</span>
-    </button>
+  <!-- Post-entry persistent navigation & sound control -->
+  <header id="site-header" class="site-header" hidden>
+    <a href="#reveal" class="brand-mark">2027</a>
+    <nav class="nav-links" aria-label="Experience sections">
+      <a href="#wishes">Wishes</a>
+      <a href="#generator">Wish Generator</a>
+      <a href="#message">Message</a>
+    </nav>
+    <div class="header-actions">
+      <button
+        id="sound-toggle"
+        class="control-pill"
+        type="button"
+        aria-pressed="false"
+        aria-label="Mute or enable sound"
+      >
+        <span class="control-dot" aria-hidden="true"></span>
+        <span id="sound-text">Sound On</span>
+      </button>
+    </div>
   </header>
 
-  <main class="stage">
-    <!-- SCREEN 1: The Envelope / Anticipation -->
-    <section
-      id="intro-screen"
-      class="screen screen--active"
-      aria-labelledby="intro-heading"
-    >
-      <div class="intro-content">
-        <div class="ornament" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <span class="ornament-star">✦</span>
-          <span class="ornament-line"></span>
+  <!-- SCREEN 1: Opening Experience -->
+  <section id="opening-screen" class="opening-screen" aria-labelledby="opening-title">
+    <div class="opening-inner">
+      <div class="hairline-mark" aria-hidden="true">
+        <span></span>
+        <i>MMXXVII</i>
+        <span></span>
+      </div>
+      <h1 id="opening-title" class="opening-title">Something special for you...</h1>
+      <button id="open-surprise-btn" class="primary-cta" type="button">
+        <span class="primary-cta__glow" aria-hidden="true"></span>
+        <span class="primary-cta__label">Open Your Surprise</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2+: Main Celebration & Interactive Sections -->
+  <main id="experience-main" class="experience-main" hidden>
+    <!-- Hero Reveal -->
+    <section id="reveal" class="hero-reveal" aria-labelledby="reveal-heading">
+      <div class="hero-reveal__content">
+        <p id="reveal-heading" class="eyebrow reveal-stagger">HAPPY NEW YEAR</p>
+        <div class="year-display reveal-stagger" aria-label="2027">
+          <span class="year-digit">2</span>
+          <span class="year-digit">0</span>
+          <span class="year-digit">2</span>
+          <span class="year-digit">7</span>
         </div>
-
-        <h1 id="intro-heading" class="intro-title">
-          Something special for you...
-        </h1>
-
-        <button id="open-btn" class="cta-btn" type="button">
-          <span class="cta-shimmer" aria-hidden="true"></span>
-          <span class="cta-text">Open your surprise</span>
-        </button>
+        <p class="hero-subtitle reveal-stagger">
+          Tap anywhere in the night sky to launch fireworks.
+        </p>
+        <div class="hero-actions reveal-stagger">
+          <button id="burst-btn" class="secondary-btn" type="button">Launch Fireworks</button>
+          <a href="#wishes" class="text-link">Explore Wishes</a>
+          <button id="replay-btn" class="text-link text-link--btn" type="button">Replay Opening</button>
+        </div>
       </div>
     </section>
 
-    <!-- SCREEN 2: The Reveal -->
-    <section
-      id="reveal-screen"
-      class="screen"
-      aria-labelledby="reveal-heading"
-      aria-hidden="true"
-      hidden
-    >
-      <article class="greeting-card">
-        <div class="card-border-glow" aria-hidden="true"></div>
-
-        <div class="ornament ornament--top" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <span class="ornament-star">✦</span>
-          <span class="ornament-line"></span>
+    <!-- 3. Explore New Year Wishes -->
+    <section id="wishes" class="section-block" aria-labelledby="wishes-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Curated Collection</p>
+          <h2 id="wishes-heading" class="section-title">Explore New Year Wishes</h2>
+          <p class="section-lead">
+            Thoughtful, universal messages ready to read or copy for friends, family, colleagues, and neighbors.
+          </p>
         </div>
 
-        <h2 id="reveal-heading" class="reveal-eyebrow reveal-item">
-          HAPPY NEW YEAR
-        </h2>
+        <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Wish categories"></div>
 
-        <p class="reveal-year reveal-item" aria-label="2027">
-          2027
-        </p>
+        <div id="wish-grid" class="wish-grid" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
 
-        <div class="divider reveal-item" aria-hidden="true"></div>
+    <!-- 4. Random Wish Generator -->
+    <section id="generator" class="section-block section-block--accent" aria-labelledby="generator-heading">
+      <div class="container container--narrow">
+        <div class="generator-card">
+          <p class="section-kicker">Interactive Moment</p>
+          <h2 id="generator-heading" class="section-title">A Little Wish for You</h2>
 
-        <p class="reveal-message reveal-item">
-          May this new year bring you happiness, good health, peaceful moments, new opportunities and countless reasons to smile. Here's to new beginnings and beautiful memories ahead.
-        </p>
+          <blockquote id="random-wish-text" class="random-wish-quote" aria-live="polite">
+            May the year ahead surprise you with quiet mornings, steady progress, and people whose company feels like ease.
+          </blockquote>
+          <p id="random-wish-theme" class="random-wish-theme">New Beginnings</p>
 
-        <div class="reveal-actions reveal-item">
-          <button id="replay-btn" class="ghost-btn" type="button">
-            <span aria-hidden="true">↺</span> Replay Greeting
-          </button>
+          <div class="generator-actions">
+            <button id="generate-wish-btn" class="primary-cta primary-cta--compact" type="button">
+              <span class="primary-cta__label">Give Me a Wish</span>
+            </button>
+            <button id="copy-random-btn" class="secondary-btn" type="button">Copy Wish</button>
+          </div>
         </div>
-      </article>
+      </div>
+    </section>
+
+    <!-- 6. Universal New Year Message -->
+    <section id="message" class="section-block section-block--closing" aria-labelledby="message-heading">
+      <div class="container container--narrow">
+        <article class="closing-letter">
+          <div class="hairline-mark hairline-mark--small" aria-hidden="true">
+            <span></span>
+            <i>2027</i>
+            <span></span>
+          </div>
+          <h2 id="message-heading" class="sr-only">New Year Message</h2>
+          <div class="letter-copy">
+            <p>A new year brings another chance to grow, to learn, to create beautiful memories and to appreciate the little things in life.</p>
+            <p>May the days ahead be filled with happiness, good health, meaningful moments, fresh opportunities and countless reasons to smile.</p>
+            <p>Here's to new beginnings, brighter days and a wonderful year ahead.</p>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
