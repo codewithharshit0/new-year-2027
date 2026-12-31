@@ -631,3 +631,9 @@
   resizeCanvas();
   requestAnimationFrame(renderSky);
 })();
+const owner = {
+  name: "Your Name",
+  x: "Your X profile",
+  github: "Your GitHub profile",
+  email: "Your email"
+};
