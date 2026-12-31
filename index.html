@@ -12,15 +12,10 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Full-viewport interactive sky: stars, golden dust, confetti, fireworks -->
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
-
-  <!-- Layered atmospheric lighting -->
   <div class="atmosphere atmosphere--top" aria-hidden="true"></div>
   <div class="atmosphere atmosphere--mid" aria-hidden="true"></div>
   <div class="atmosphere atmosphere--vignette" aria-hidden="true"></div>
-
-  <!-- Post-entry persistent navigation & sound control -->
   <header id="site-header" class="site-header" hidden>
     <a href="#reveal" class="brand-mark">2027</a>
     <nav class="nav-links" aria-label="Experience sections">
@@ -41,8 +36,6 @@
       </button>
     </div>
   </header>
-
-  <!-- SCREEN 1: Opening Experience -->
   <section id="opening-screen" class="opening-screen" aria-labelledby="opening-title">
     <div class="opening-inner">
       <div class="hairline-mark" aria-hidden="true">
@@ -57,10 +50,7 @@
       </button>
     </div>
   </section>
-
-  <!-- SCREEN 2+: Main Celebration & Interactive Sections -->
   <main id="experience-main" class="experience-main" hidden>
-    <!-- Hero Reveal -->
     <section id="reveal" class="hero-reveal" aria-labelledby="reveal-heading">
       <div class="hero-reveal__content">
         <p id="reveal-heading" class="eyebrow reveal-stagger">HAPPY NEW YEAR</p>
@@ -80,8 +70,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 3. Explore New Year Wishes -->
     <section id="wishes" class="section-block" aria-labelledby="wishes-heading">
       <div class="container">
         <div class="section-head">
@@ -91,25 +79,19 @@
             Thoughtful, universal messages ready to read or copy for friends, family, colleagues, and neighbors.
           </p>
         </div>
-
         <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Wish categories"></div>
-
         <div id="wish-grid" class="wish-grid" role="tabpanel" aria-live="polite"></div>
       </div>
     </section>
-
-    <!-- 4. Random Wish Generator -->
     <section id="generator" class="section-block section-block--accent" aria-labelledby="generator-heading">
       <div class="container container--narrow">
         <div class="generator-card">
           <p class="section-kicker">Interactive Moment</p>
           <h2 id="generator-heading" class="section-title">A Little Wish for You</h2>
-
           <blockquote id="random-wish-text" class="random-wish-quote" aria-live="polite">
             May the year ahead surprise you with quiet mornings, steady progress, and people whose company feels like ease.
           </blockquote>
           <p id="random-wish-theme" class="random-wish-theme">New Beginnings</p>
-
           <div class="generator-actions">
             <button id="generate-wish-btn" class="primary-cta primary-cta--compact" type="button">
               <span class="primary-cta__label">Give Me a Wish</span>
@@ -119,8 +101,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 6. Universal New Year Message -->
     <section id="message" class="section-block section-block--closing" aria-labelledby="message-heading">
       <div class="container container--narrow">
         <article class="closing-letter">
@@ -139,9 +119,7 @@
       </div>
     </section>
   </main>
-
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
   <script src="app.js"></script>
 </body>
 </html>
